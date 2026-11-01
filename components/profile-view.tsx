@@ -118,8 +118,8 @@ export function ProfileView() {
   return (
     <div className="w-full relative z-10 flex flex-col min-h-[100dvh] bg-transparent text-black pt-32 lg:pt-48 pb-32">
 
-      {/* Container for constrained width - Widened for Editorial Feel */}
-      <div className="w-full max-w-[1400px] mx-auto px-6 lg:px-12 xl:px-16">
+      {/* Container for constrained width */}
+      <div className="w-full mx-auto px-6 lg:px-8">
         {/* Back to Homepage Button */}
         <Link
           href="/"
@@ -129,76 +129,15 @@ export function ProfileView() {
           <span>BACK TO HOMEPAGE</span>
         </Link>
 
-        {/* Bio Section */}
+        {/* Collaborators Section */}
         <div className="flex flex-col w-full" style={{ fontFamily: 'var(--font-hanken-grotesk), sans-serif' }}>
-
-          {/* Bio Toggle Section */}
-          <div className="border-l-2 border-black/30 pl-6 lg:pl-12 mb-16 lg:mb-24 max-w-6xl min-h-[200px]">
-            <h3 className="text-[11px] lg:text-xs uppercase tracking-[0.25em] font-bold mb-6 flex items-center">
-              {/* <span 
-                onClick={() => setActiveBioSection('about')} 
-                className={`cursor-pointer transition-all duration-300 ${activeBioSection === 'about' ? 'text-black underline decoration-[2px] underline-offset-[6px]' : 'text-black/30 hover:text-black/60'}`}
-              >
-                ABOUT
-              </span>
-              <span className="text-black/30 mx-2 lg:mx-3">|</span> */}
-              <span 
-                onClick={() => setActiveBioSection('statement')} 
-                className={`cursor-pointer transition-all duration-300 ${activeBioSection === 'statement' ? 'text-black underline decoration-[2px] underline-offset-[6px]' : 'text-black/30 hover:text-black/60'}`}
-              >
-                DIRECTOR'S STATEMENT
-              </span>
-            </h3>
-
-            <AnimatePresence mode="wait">
-              {activeBioSection === 'statement' ? (
-                <motion.div
-                  key="statement"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.3 }}
-                  className="relative py-2 pl-6 md:pl-10 border-l border-black/20"
-                >
-                  <span className="absolute -left-4 md:-left-6 -top-4 md:-top-6 text-7xl md:text-8xl text-black/10 font-serif leading-none" style={{ fontFamily: '"JPMC Tiempos", "Tiempos Text", serif' }}>"</span>
-                  <div className="text-base md:text-lg lg:text-xl xl:text-2xl tracking-normal leading-[1.8] text-black/90 font-normal flex flex-col gap-6" style={{ fontFamily: '"JPMC Tiempos", "Tiempos Text", serif' }}>
-                    {siteConfig.imdbDirectorStatement.split('\n\n').map((paragraph, i, arr) => (
-                      <p key={i} className="whitespace-pre-line">
-                        {paragraph}{i === arr.length - 1 ? '"' : ''}
-                      </p>
-                    ))}
-                  </div>
-                </motion.div>
-              ) : (
-                <motion.div
-                  key="about"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.3 }}
-                  className="text-xl sm:text-2xl lg:text-3xl tracking-tight leading-[1.4] text-black/90 font-medium"
-                  style={{ fontFamily: 'var(--font-playfair), serif' }}
-                >
-                  <div className="flex flex-col gap-6">
-                    <p>
-                      Yvano Wickham-Edwards (professionally known as Yvano Antonio) is a Toronto-born, first-generation Canadian of Guyanese descent. He is an award-winning director, entrepreneur, and photojournalist who has built a career seamlessly blending cinematic realism with profound social impact.
-                    </p>
-                    <p>
-                      He won the <a href="https://www.academy.ca/2021/omolola-ajao/" target="_blank" rel="noopener noreferrer" className="underline decoration-black/30 underline-offset-4 hover:decoration-black hover:bg-black/5 px-1 -mx-1 rounded font-medium transition-all">2021 Canadian Screen Award</a> for Best Direction in a Documentary Series for his work on Being Black in Toronto. His standout contribution to the series, the short film #BLACK, reached young people across the nation, offering a grounded look at the everyday challenges and responsibilities Black youth navigate in the digital age.
-                    </p>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-
           {/* Recent Collaborators Grid */}
-          <div className="w-full mb-16 lg:mb-24 flex flex-col items-start max-w-6xl">
-            <h3 className="text-[11px] lg:text-xs uppercase tracking-[0.25em] font-bold text-black/50 mb-10">
+          <div className="w-full mb-16 lg:mb-24 flex flex-col items-start">
+            <h3 className="text-[13px] lg:text-sm uppercase tracking-[0.25em] font-bold text-black/50 mb-10">
               Recent Collaborators
             </h3>
             
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-y-12 lg:gap-y-16 gap-x-8 lg:gap-12 w-full justify-items-center items-center">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-y-12 lg:gap-y-16 gap-x-8 lg:gap-x-12 w-full justify-items-center items-center">
               {[
                 "CBC_CBC_Gem_logo_resize_nobg.png",
                 "CEE_toronto_nobg.png",
@@ -211,14 +150,12 @@ export function ProfileView() {
                 "images_nobg.png",
                 "oya_image-asset.webp"
               ].map((logo, idx) => (
-                <div key={idx} className="relative h-[59px] lg:h-[80px] w-full max-w-[149px] lg:max-w-[186px] flex items-center justify-center transition-transform hover:scale-105">
+                <div key={idx} className="relative h-[80px] lg:h-[110px] w-full max-w-[220px] lg:max-w-[280px] flex items-center justify-center transition-transform hover:scale-105">
                   <Image src={`/projects/collaborators/${logo}`} alt="Collaborator logo" fill className="object-contain" priority={idx < 5} />
                 </div>
               ))}
             </div>
           </div>
-
-
         </div>
       </div>
 
@@ -383,10 +320,10 @@ export function ProfileView() {
 
       {/* Let's Stay In Touch - Stacked and Centered */}
       <div className="w-full px-6 flex flex-col items-center text-center -mt-4 lg:-mt-8 mb-16 lg:mb-24 relative z-20">
-          <span className="text-[11px] lg:text-xs uppercase tracking-[0.25em] font-bold text-black/50 mb-8">
+          <span className="text-[13px] lg:text-[14px] uppercase tracking-[0.25em] font-bold text-black/50 mb-9">
             LET'S STAY IN TOUCH
           </span>
-          <div className="flex flex-row flex-wrap justify-center items-center gap-6 sm:gap-8">
+          <div className="flex flex-row flex-wrap justify-center items-center gap-7 sm:gap-9">
             {siteConfig.social.instagram && (
               <a
                 href={siteConfig.social.instagram}
@@ -394,7 +331,7 @@ export function ProfileView() {
                 rel="noopener noreferrer"
                 className="text-black hover:text-black/40 transition-colors"
               >
-                <svg className="w-6 h-6 sm:w-8 sm:h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                <svg className="w-7 h-7 sm:w-[37px] sm:h-[37px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
               </a>
             )}
             {siteConfig.social.tiktok && (
@@ -404,7 +341,7 @@ export function ProfileView() {
                 rel="noopener noreferrer"
                 className="text-black hover:text-black/40 transition-colors"
               >
-                <svg className="w-6 h-6 sm:w-8 sm:h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path></svg>
+                <svg className="w-7 h-7 sm:w-[37px] sm:h-[37px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path></svg>
               </a>
             )}
             {siteConfig.social.twitch && (
@@ -414,14 +351,14 @@ export function ProfileView() {
                 rel="noopener noreferrer"
                 className="text-black hover:text-black/40 transition-colors"
               >
-                <svg className="w-6 h-6 sm:w-8 sm:h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M21 2H3v16h5v4l4-4h5l4-4V2zm-10 9V7m5 4V7"></path></svg>
+                <svg className="w-7 h-7 sm:w-[37px] sm:h-[37px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M21 2H3v16h5v4l4-4h5l4-4V2zm-10 9V7m5 4V7"></path></svg>
               </a>
             )}
             <a
               href={`mailto:${contact.email}`}
               className="text-black hover:text-black/40 transition-colors"
             >
-              <svg className="w-6 h-6 sm:w-8 sm:h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              <svg className="w-7 h-7 sm:w-[37px] sm:h-[37px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
             </a>
           </div>
         </div>
