@@ -22,9 +22,9 @@ export async function POST(req: Request) {
     const ext = extMatch ? extMatch[1].toLowerCase() : "jpg"
     const filename = `about-custom.${ext}`
 
-    const targetDir = path.join(process.cwd(), "public", "projects")
+    const targetDir = path.resolve(process.cwd(), ...["public", "projects"])
     await mkdir(targetDir, { recursive: true })
-    await writeFile(path.join(targetDir, filename), buffer)
+    await writeFile(/* turbopackIgnore: true */ path.join(targetDir, filename), buffer)
 
     return NextResponse.json({
       url: `/projects/${filename}?v=${Date.now()}`,

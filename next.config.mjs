@@ -4,6 +4,16 @@ const nextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
+  outputFileTracingExcludes: {
+    '*': [
+      './public/**/*',
+      './venv/**/*',
+      './venv-rembg/**/*',
+      './venv_rembg/**/*',
+      './tools/**/*',
+      './.git/**/*',
+    ],
+  },
   images: {
     remotePatterns: [
       { protocol: 'https', hostname: 'images.unsplash.com' },

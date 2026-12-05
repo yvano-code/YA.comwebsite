@@ -1,13 +1,11 @@
 import { NextResponse } from "next/server"
 import { execFile } from "child_process"
 import { promisify } from "util"
-import { readdir, writeFile, mkdir } from "fs/promises"
+import { writeFile, mkdir } from "fs/promises"
 import path from "path"
 import { sanitizeAboutLayout } from "@/lib/about-layout"
 
 const execFileAsync = promisify(execFile)
-const LAYOUT_FILE = path.join(process.cwd(), "data", "about-layout.json")
-const PROJECTS_DIR = path.join(process.cwd(), "public", "projects")
 
 export async function POST(req: Request) {
   if (process.env.NODE_ENV !== "development") {
@@ -15,26 +13,19 @@ export async function POST(req: Request) {
   }
 
   try {
+    const layoutFile = path.resolve(process.cwd(), "data", "about-layout.json")
     const body = await req.json().catch(() => null)
     if (body && (body.layout || body.heading !== undefined)) {
       const layout = sanitizeAboutLayout(body.layout ?? body)
-      await mkdir(path.dirname(LAYOUT_FILE), { recursive: true })
-      await writeFile(LAYOUT_FILE, `${JSON.stringify(layout, null, 2)}\n`, "utf8")
+      await mkdir(path.dirname(layoutFile), { recursive: true })
+      await writeFile(layoutFile, `${JSON.stringify(layout, null, 2)}\n`, "utf8")
     }
 
-    const filesToStage = ["data/about-layout.json"]
-    try {
-      const entries = await readdir(PROJECTS_DIR)
-      for (const entry of entries) {
-        if (entry.startsWith("about-custom.")) {
-          filesToStage.push(path.join("public", "projects", entry))
-        }
-      }
-    } catch {
-      // Ignore missing projects directory
-    }
-
-    await execFileAsync("git", ["add", "--", ...filesToStage], { cwd: process.cwd() })
+    await execFileAsync(
+      "git",
+      ["add", "--", "data/about-layout.json", ":(glob)public/projects/about-custom.*"],
+      { cwd: process.cwd() }
+    )
 
     let committed = false
     try {
