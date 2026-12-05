@@ -108,7 +108,7 @@ const PressArticleItem = ({ article, idx }: { article: any, idx: number }) => {
           {article.type}
         </div>
         <a href={article.link} target="_blank" rel="noopener noreferrer" className="hover:opacity-70">
-          <h4 className="text-2xl font-semibold tracking-wide uppercase leading-[1.1] mb-2 text-black dark:text-white desktop-font-display" style={{ fontFamily: 'var(--font-oswald), sans-serif' }}>
+          <h4 className="text-2xl font-semibold tracking-wide uppercase leading-[1.1] mb-2 text-black dark:text-white desktop-font-display" style={{ fontFamily: 'var(--font-cinzel), serif' }}>
             {article.publisher}
           </h4>
         </a>
@@ -349,7 +349,7 @@ export function ProfileView() {
         </div>
         <div className="mb-16 lg:mb-24 flex items-center">
           {/* Mobile Layout (Portraits First) */}
-          <h3 className="md:hidden text-3xl font-semibold tracking-wide uppercase leading-[1.1]" style={{ fontFamily: 'var(--font-oswald), sans-serif' }}>
+          <h3 className="md:hidden text-3xl font-semibold tracking-wide uppercase leading-[1.1]" style={{ fontFamily: 'var(--font-cinzel), serif' }}>
             <span 
               onClick={() => setActiveSection('portraits')} 
               className={`cursor-pointer transition-all duration-300 ${activeSection === 'portraits' ? 'text-black dark:text-white underline decoration-[3px] underline-offset-[12px]' : 'text-black/30 dark:text-white/30 hover:text-black/60 dark:hover:text-white/60'}`}

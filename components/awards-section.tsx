@@ -83,7 +83,7 @@ export function AwardsSection({
       {/* ── CREDITS & FILMOGRAPHY ── */}
       <section className="w-full pt-8 relative z-10 desktop-font-body">
         <div className="px-6 lg:px-12 flex flex-col md:flex-row items-start md:items-end gap-6 lg:gap-12 mb-8 lg:mb-16">
-          <h3 className="text-3xl md:text-4xl lg:text-[56px] font-semibold tracking-wide uppercase leading-[1.1] text-black dark:text-white transition-colors desktop-font-display" style={{ fontFamily: 'var(--font-oswald), sans-serif' }}>
+          <h3 className="text-3xl md:text-4xl lg:text-[56px] font-semibold tracking-wide uppercase leading-[1.1] text-black dark:text-white transition-colors desktop-font-display" style={{ fontFamily: 'var(--font-cinzel), serif' }}>
             Credits & Filmography
           </h3>
         </div>
@@ -147,7 +147,7 @@ export function AwardsSection({
                 
                 <div className="w-full h-[1px] bg-white/20 mb-4" />
                 
-                <h4 className="text-2xl sm:text-3xl font-black tracking-tighter text-white uppercase mb-1">
+                <h4 className="text-2xl sm:text-3xl font-bold tracking-wide text-white uppercase mb-1" style={{ fontFamily: 'var(--font-cinzel), serif' }}>
                   {credit.title}
                 </h4>
                 
