@@ -461,12 +461,6 @@ export default function DesignLabPage() {
             >
               Home
             </Link>
-            <Link
-              href="/about"
-              className="px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider bg-white text-black hover:bg-white/90 font-semibold transition-colors"
-            >
-              About Page
-            </Link>
           </nav>
         </div>
       </header>

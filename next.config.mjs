@@ -27,13 +27,31 @@ const nextConfig = {
     return [
       {
         source: '/my-ya',
-        destination: '/about',
+        destination: '/',
         permanent: true,
       },
     ]
   },
   async headers() {
     return [
+      {
+        source: '/about',
+        headers: [
+          {
+            key: 'X-Robots-Tag',
+            value: 'noindex, nofollow, noarchive'
+          }
+        ]
+      },
+      {
+        source: '/about/:path*',
+        headers: [
+          {
+            key: 'X-Robots-Tag',
+            value: 'noindex, nofollow, noarchive'
+          }
+        ]
+      },
       {
         source: '/(.*)',
         headers: [

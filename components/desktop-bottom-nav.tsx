@@ -14,8 +14,6 @@ export function DesktopBottomNav({ className, isGlobal = false }: { className?: 
   const links = [
     { name: "HOME", path: "/" },
     { name: "REELS", path: "/reels" },
-    { name: "BIO", path: "/about" },
-    { name: "TEST BIO", path: "/about-test" },
   ]
 
   return (

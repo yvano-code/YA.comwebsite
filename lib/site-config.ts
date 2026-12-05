@@ -30,7 +30,6 @@ export const siteConfig = {
     { label: "FILM & TV", href: "/film-tv" },
     { label: "EDITORIAL", href: "/editorial" },
     { label: "ACCREDITATIONS", href: "/imdb" },
-    { label: "PROFILE", href: "/about" },
     { label: "CONTACT", href: "/contact" },
   ],
 
