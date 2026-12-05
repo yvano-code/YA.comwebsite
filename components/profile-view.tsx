@@ -126,28 +126,28 @@ const PressArticleItem = ({ article, idx }: { article: any, idx: number }) => {
 const DEFAULT_ABOUT_LAYOUT = {
   textX: 0,
   textY: 0,
-  textW: 576,
+  textW: 780,
   textH: 0,
   imgX: 0,
   imgY: 0,
-  imgW: 440,
-  imgH: 580,
-  imgSrc: "/projects/PRO_9325-Edit 2.jpg",
+  imgW: 610,
+  imgH: 550,
+  imgSrc: "/projects/about-custom.jpg",
   imgFit: "cover" as "cover" | "contain",
-  imgRadius: 16,
+  imgRadius: 28,
   imgBorder: "subtle" as "none" | "subtle" | "bold" | "frame",
-  titleSize: 48,
+  titleSize: 60,
   bodySize: 16,
   eyebrow: "Toronto, Canada · Filmmaker & Creative Director",
   heading: "Yvano Antonio",
   p1: "Yvano Antonio is a Toronto-based, Canadian Screen Award-winning director, writer, and photojournalist whose work bridges cinematic storytelling, commercial direction, and documentary realism.",
   p2: "Drawing from lived cultural perspectives and sharp visual composition, he crafts narrative series, music television, and brand films that resonate across screen and print.",
   meta1Label: "Focus",
-  meta1Value: "Film, TV & Stills",
+  meta1Value: "Film & Television Director",
   meta2Label: "Based In",
   meta2Value: "Toronto, ON",
   meta3Label: "Recognition",
-  meta3Value: "CSA Winner (2021)",
+  meta3Value: "Canadian Screen Awards (2021)",
 }
 
 export function ProfileView() {
@@ -177,15 +177,6 @@ export function ProfileView() {
     origW: number
     origH: number
   } | null>(null)
-
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem("ya-about-layout-v1")
-      if (saved) {
-        setAboutLayout({ ...DEFAULT_ABOUT_LAYOUT, ...JSON.parse(saved) })
-      }
-    } catch {}
-  }, [])
 
   const updateAboutLayout = (patch: Partial<typeof DEFAULT_ABOUT_LAYOUT>) => {
     setAboutLayout((prev) => {
@@ -409,7 +400,7 @@ export function ProfileView() {
               transition={{ duration: 0.4 }}
               className="relative w-full pb-8"
             >
-              <div className="relative w-full flex flex-col md:flex-row items-center justify-start gap-12 lg:gap-20">
+              <div className="relative w-full flex flex-col md:flex-row items-center justify-between gap-12 lg:gap-20 lg:pr-24">
                 {/* Live Snapping Guidelines */}
                 {isEditingAbout && (
                   <div className="pointer-events-none absolute inset-0 z-30">
