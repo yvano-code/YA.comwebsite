@@ -43,7 +43,7 @@ export function SiteFooter() {
   const pathname = usePathname()
   const { contact } = siteConfig
 
-  if (pathname === "/" || pathname === "/clips" || pathname === "/about" || pathname === "/reels" || pathname === "/test-jason") return null
+  if (pathname === "/" || pathname === "/clips" || pathname === "/about" || pathname === "/about-test" || pathname === "/reels" || pathname === "/test-jason") return null
 
   return (
     <footer className="hidden md:flex w-full pt-24 md:pt-40 pb-12 relative flex-col items-center overflow-hidden">
@@ -59,9 +59,9 @@ export function SiteFooter() {
 
           {/* Overlapping Blurb */}
           <div className="absolute top-0 md:top-2 right-4 md:right-8 lg:right-[4%] z-10 text-right md:text-left opacity-60 hover:opacity-100 transition-opacity duration-300">
-            <p className="text-[9px] sm:text-[11px] md:text-[13px] lg:text-[15px] uppercase tracking-[0.1em] font-extrabold text-black md:whitespace-nowrap leading-relaxed max-w-[200px] md:max-w-none ml-auto">
+            <p className="text-[9px] sm:text-[11px] md:text-[13px] lg:text-[15px] uppercase tracking-[0.1em] font-extrabold text-black dark:text-white md:whitespace-nowrap leading-relaxed max-w-[200px] md:max-w-none ml-auto">
               For bookings, collaborations and general inquiries please email <br className="md:hidden" />
-              <a href={`mailto:${contact.email}`} className="text-black hover:text-[#e60000] transition-colors underline decoration-2 underline-offset-4 decoration-black/40 hover:decoration-[#e60000]">{contact.email}</a>
+              <a href={`mailto:${contact.email}`} className="text-black dark:text-white hover:text-[#e60000] transition-colors underline decoration-2 underline-offset-4 decoration-black/40 dark:decoration-white/40 hover:decoration-[#e60000]">{contact.email}</a>
             </p>
           </div>
         </div>

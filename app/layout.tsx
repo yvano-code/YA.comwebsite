@@ -1,6 +1,6 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Inter, Playfair_Display, Outfit, Hanken_Grotesk, Sedgwick_Ave_Display, Permanent_Marker, Oswald } from 'next/font/google'
+import { Inter, Playfair_Display, Outfit, Hanken_Grotesk, Sedgwick_Ave_Display, Permanent_Marker, Oswald, Cinzel, Manrope } from 'next/font/google'
 import './globals.css'
 import { siteConfig } from '@/lib/site-config'
 
@@ -11,6 +11,8 @@ const hankenGrotesk = Hanken_Grotesk({ subsets: ['latin'], variable: '--font-han
 const sedgwickDisplay = Sedgwick_Ave_Display({ weight: "400", subsets: ['latin'], variable: '--font-sedgwick-display' })
 const permanentMarker = Permanent_Marker({ weight: "400", subsets: ['latin'], variable: '--font-permanent-marker' })
 const oswald = Oswald({ subsets: ['latin'], variable: '--font-oswald' })
+const cinzel = Cinzel({ subsets: ['latin'], weight: ['600', '700'], variable: '--font-cinzel' })
+const manrope = Manrope({ subsets: ['latin'], variable: '--font-manrope' })
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://yvanoantonio.com'),
@@ -61,11 +63,8 @@ export const viewport: Viewport = {
 import { SiteFooter } from '@/components/site-footer'
 import { MobileBottomNav } from '@/components/mobile-bottom-nav'
 import { DesktopBottomNav } from '@/components/desktop-bottom-nav'
-import dynamic from 'next/dynamic'
-
-const InteractiveLavaLamp = dynamic(
-  () => import('@/components/interactive-lava-lamp').then((mod) => mod.InteractiveLavaLamp)
-)
+import { GlobalBackgroundWrapper } from '@/components/global-background-wrapper'
+import { ThemeProvider } from '@/components/theme-provider'
 
 import fs from 'fs'
 import path from 'path'
@@ -77,7 +76,7 @@ export default function RootLayout({
 }>) {
 
   return (
-    <html lang="en">
+    <html lang="en" className="dark">
       <head>
         <script
           type="application/ld+json"
@@ -98,15 +97,13 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${inter.className} ${playfair.variable} ${outfit.variable} ${hankenGrotesk.variable} ${sedgwickDisplay.variable} ${permanentMarker.variable} ${oswald.variable} antialiased bg-black text-white selection:bg-white selection:text-black min-h-[100dvh] relative`}>
+      <body className={`${inter.className} ${playfair.variable} ${outfit.variable} ${hankenGrotesk.variable} ${sedgwickDisplay.variable} ${permanentMarker.variable} ${oswald.variable} ${cinzel.variable} ${manrope.variable} antialiased bg-black text-white selection:bg-white selection:text-black min-h-[100dvh] relative`}>
+        <ThemeProvider>
         {/* Patch for Brave Browser Wallet injecting broken scripts and crashing Next.js Dev Server */}
         <script dangerouslySetInnerHTML={{ __html: `if (typeof window !== 'undefined' && !window.ethereum) { window.ethereum = {}; }` }} />
         
-        {/* Dynamic Liquid Glass Background Elements */}
-        <InteractiveLavaLamp />
-        
-        {/* Global Glass Overlay */}
-        <div className="fixed inset-0 bg-white/20 backdrop-blur-[60px] pointer-events-none z-[0] border-b border-white/40" />
+        {/* Global Background (Lava lamp & glass overlay, excluded on test routes) */}
+        <GlobalBackgroundWrapper />
 
         <div className="flex min-h-screen flex-col">
           <main className="flex-1">
@@ -120,6 +117,7 @@ export default function RootLayout({
         <MobileBottomNav />
         
         {process.env.NODE_ENV === 'production' && <Analytics />}
+        </ThemeProvider>
       </body>
     </html>
   )

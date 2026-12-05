@@ -547,7 +547,7 @@ export function TestarossaSlider({ items, className }: { items: Project[], class
       <p key={i}>{paragraph}</p>
     ))}
   </div> */}
-  <Link href="/about" className="mt-8 group relative flex items-center justify-center gap-4 px-8 py-3 bg-white/5 hover:bg-white/10 border border-white/20 rounded-full backdrop-blur-md transition-all duration-200 w-fit overflow-hidden shadow-[0_0_15px_rgba(255,255,255,0.05)] hover:shadow-[0_0_25px_rgba(255,255,255,0.2)]">
+  <Link href="/" className="mt-8 group relative flex items-center justify-center gap-4 px-8 py-3 bg-white/5 hover:bg-white/10 border border-white/20 rounded-full backdrop-blur-md transition-all duration-200 w-fit overflow-hidden shadow-[0_0_15px_rgba(255,255,255,0.05)] hover:shadow-[0_0_25px_rgba(255,255,255,0.2)]">
     {/* Glow effect */}
     <div className="absolute inset-0 bg-white/20 opacity-0 group-hover:opacity-100 blur-xl transition-opacity duration-200 rounded-full" />
     <span className="relative z-10 text-[11px] font-mono tracking-[0.3em] uppercase text-white font-medium">READ MORE</span>

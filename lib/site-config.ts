@@ -108,14 +108,22 @@ export const siteConfig = {
       year: "2025",
       roles: ["Co-Creator & Director"],
       type: "TV Series",
-      image: "/projects/SnapInsta.to_573842667_18058301084536953_7117152274377110093_n.jpg"
+      image: "/projects/SnapInsta.to_573842667_18058301084536953_7117152274377110093_n.jpg",
+      summary: "Genre-bending 30-minute episodic comedy series about survival, self-growth, and absurdity where Black life collides with societal expectations.",
+      affiliates: [
+        { label: "Series Site", url: "https://bakedbutterbiscuitsseries.com" }
+      ]
     },
     {
       title: "Clubhouse Jamz",
       year: "2022-2024",
       roles: ["Director"],
       type: "Live Broadcast",
-      image: "/projects/CHJ_card.jpg"
+      image: "/projects/CHJ_card.jpg",
+      summary: "Toronto-based weekly live music countdown show performed in front of a live studio audience and broadcast to Twitch and YouTube.",
+      affiliates: [
+        { label: "YouTube", url: "https://www.youtube.com/watch?v=y2CfIy8dmeA" }
+      ]
     },
     {
       title: "Honestly - Fafiélla",
@@ -123,28 +131,45 @@ export const siteConfig = {
       roles: ["Director"],
       type: "Music Video",
       image: "/projects/fafiella_image_site.jpg",
-      imageScale: 1.25
+      imageScale: 1.25,
+      summary: "Official music video directed by Yvano Antonio in collaboration with POV Film.",
+      affiliates: [
+        { label: "Watch Cut", url: "/projects/fafiella.mp4" }
+      ]
     },
     {
       title: "Black Community Mixtapes",
       year: "2023",
       roles: ["Still Photographer"],
       type: "TV Series (5 Episodes)",
-      image: "/projects/BCMT_POSTER-small.webp"
+      image: "/projects/BCMT_POSTER-small.webp",
+      summary: "Five-part OYA Media Group documentary series celebrating the legacy, resilience, and culture of Toronto's Black communities.",
+      affiliates: [
+        { label: "OYA Media Group", url: "https://www.oyamediagroup.com/original-content/black-community-mixtapes" },
+        { label: "IMDb", url: "https://www.imdb.com/title/tt27911024/?ref_=nm_flmg_unrel_1_msc" }
+      ]
     },
     {
       title: "Doubles",
       year: "2023",
       roles: ["Still Photographer"],
       type: "Film",
-      image: "/projects/DOUBLES.jpg"
+      image: "/projects/DOUBLES.jpg",
+      summary: "Feature film directed by Ian Harnarine exploring family, identity, and reconciliation between Trinidad and Toronto.",
+      affiliates: [
+        { label: "Official Site", url: "https://www.doublesmovie.com" }
+      ]
     },
     {
       title: "The Legacy Awards",
       year: "2023",
       roles: ["Director Trainee"],
       type: "TV Special",
-      image: "https://image.tmdb.org/t/p/w500/p2QPebmMw6axMylPOJC3kIo8Phl.jpg"
+      image: "https://image.tmdb.org/t/p/w500/p2QPebmMw6axMylPOJC3kIo8Phl.jpg",
+      summary: "Annual national broadcast presented by The Black Academy celebrating Black Canadian talent across film, television, music, and culture.",
+      affiliates: [
+        { label: "The Black Academy", url: "https://blackacademy.ca/the-legacy-awards/" }
+      ]
     },
     {
       title: "Erin's Guide to Kissing Girls",
@@ -152,7 +177,11 @@ export const siteConfig = {
       roles: ["Still Photographer"],
       type: "Film",
       image: "https://image.tmdb.org/t/p/w500/kJmau4bZMuGNUYp2owHp51rHrfz.jpg",
-      imagePosition: "top"
+      imagePosition: "top",
+      summary: "Coming-of-age comedy feature following a teen navigating friendship, first crushes, and middle school drama.",
+      affiliates: [
+        { label: "IMDb", url: "https://www.imdb.com/title/tt19887168/" }
+      ]
     },
     {
       title: "Reel Black: Our Film Stories",
@@ -160,22 +189,35 @@ export const siteConfig = {
       roles: ["Still Photographer"],
       type: "Short",
       image: "/projects/reel-black.jpg",
-      imagePosition: "top"
+      imagePosition: "top",
+      summary: "OYA Media Group and CBC documentary honouring pioneering Black filmmakers and the stories that shaped Canadian cinema.",
+      affiliates: [
+        { label: "IMDb", url: "https://www.imdb.com/title/tt26203092/" }
+      ]
     },
     {
       title: "MoonGazer",
       year: "2022",
-      roles: ["Director"],
+      roles: ["Writer", "Director"],
       type: "Short",
       image: "/projects/moongazer.jpg",
-      imagePosition: "bottom"
+      imagePosition: "bottom",
+      summary: "Short thriller executive produced by OYA Media Group, written and directed by Yvano Antonio.",
+      affiliates: [
+        { label: "IMDb", url: "https://www.imdb.com/title/tt28841825/?_ssoLoop=1" },
+        { label: "YouTube", url: "https://youtu.be/U0j3r8ulTM4" }
+      ]
     },
     {
       title: "TallBoyz",
       year: "2022",
       roles: ["Social Media Consultant"],
       type: "TV Series (6 Episodes)",
-      image: "https://image.tmdb.org/t/p/w500/hpVkAc3EaEDejSvhk1lSxOgGOsR.jpg"
+      image: "https://image.tmdb.org/t/p/w500/hpVkAc3EaEDejSvhk1lSxOgGOsR.jpg",
+      summary: "CBC sketch comedy series created by and starring Toronto comedy troupe TallBoyz across six episodes.",
+      affiliates: [
+        { label: "IMDb", url: "https://www.imdb.com/title/tt10974808/" }
+      ]
     },
     {
       title: "Being Black in Toronto",
@@ -183,28 +225,45 @@ export const siteConfig = {
       roles: ["Writer & Director"],
       note: "Canadian Screen Award Winner - Best Direction in a Documentary Series (2021)",
       type: "Series",
-      image: "/projects/bbit.webp"
+      image: "/projects/bbit.webp",
+      summary: "Canadian Screen Award-winning documentary series spotlighting emerging Black filmmakers across Toronto.",
+      affiliates: [
+        { label: "Canadian Screen Awards", url: "https://www.academy.ca/2021/omolola-ajao/" }
+      ]
     },
     {
       title: "Promise Me",
       year: "2020",
       roles: ["Still Photographer"],
       type: "Short",
-      image: "/projects/promise-me.webp"
+      image: "/projects/promise-me.webp",
+      summary: "OYA Media Group original narrative short film capturing memory, resilience, and family promises.",
+      affiliates: [
+        { label: "OYA Media Group", url: "https://www.oyamediagroup.com/original-content/promise-me" }
+      ]
     },
     {
       title: "#BLACK",
       year: "2019",
       roles: ["Writer", "Director"],
       type: "Short",
-      image: "/projects/black-bleed.png"
+      image: "/projects/black-bleed.png",
+      summary: "Canadian Screen Award-winning short documentary exploring Black identity, community, and digital activism.",
+      affiliates: [
+        { label: "YouTube", url: "https://youtu.be/-xLbpc2JCGg" }
+      ]
     },
     {
       title: "Mr. Jane and Finch",
       year: "2019",
       roles: ["Still Photographer"],
       type: "Short",
-      image: "https://image.tmdb.org/t/p/w500/4dib2X6kM10ghIBuYGlXZ4oJCJk.jpg"
+      image: "https://image.tmdb.org/t/p/w500/4dib2X6kM10ghIBuYGlXZ4oJCJk.jpg",
+      imagePosition: "top",
+      summary: "Documentary portrait of 81-year-old community activist Winston LaRose running for Toronto City Council in Jane and Finch.",
+      affiliates: [
+        { label: "IMDb", url: "https://www.imdb.com/title/tt9820806/" }
+      ]
     }
   ],
 
