@@ -6,7 +6,6 @@ import { siteConfig } from "@/lib/site-config"
 import { AnimatedLogo } from "@/components/animated-logo"
 import { useState, useEffect, useRef } from "react"
 import { AwardsSection, DesktopAwardsSection } from "@/components/awards-section"
-import { ContactSection } from './contact-section'
 import { motion, AnimatePresence } from "framer-motion"
 import { useTheme } from "@/components/theme-provider"
 
@@ -410,121 +409,6 @@ export function ProfileView() {
               transition={{ duration: 0.4 }}
               className="relative w-full pb-8"
             >
-              {/* Customize Toggle & Draggable Floating Toolbar (z-50 so it never hides behind image) */}
-              <div
-                style={{
-                  transform: isEditingAbout ? `translate(${toolbarPos.x}px, ${toolbarPos.y}px)` : undefined,
-                }}
-                className="relative z-50 hidden md:flex flex-wrap items-center justify-end gap-3 mb-4"
-              >
-                {isEditingAbout && (
-                  <div className="flex flex-wrap items-center gap-4 px-4 py-2 rounded-2xl bg-white/90 dark:bg-zinc-900/95 border border-black/15 dark:border-white/25 backdrop-blur-xl shadow-2xl text-[11px] font-mono">
-                    <span
-                      onPointerDown={(e) => {
-                        dragState.current = {
-                          type: "toolbar",
-                          startX: e.clientX,
-                          startY: e.clientY,
-                          origX: toolbarPos.x,
-                          origY: toolbarPos.y,
-                          origW: 0,
-                          origH: 0,
-                        }
-                      }}
-                      title="Drag toolbar"
-                      className="px-2 py-0.5 rounded-full bg-black text-white dark:bg-white dark:text-black text-[10px] font-bold cursor-grab active:cursor-grabbing select-none"
-                    >
-                      ⋮⋮ Move
-                    </span>
-                    <label className="flex items-center gap-2">
-                      <span className="text-black/60 dark:text-white/60 uppercase">Title</span>
-                      <input
-                        type="range"
-                        min={28}
-                        max={84}
-                        value={aboutLayout.titleSize}
-                        onChange={(e) => updateAboutLayout({ titleSize: Number(e.target.value) })}
-                        className="w-16 accent-black dark:accent-white cursor-pointer"
-                      />
-                    </label>
-                    <label className="flex items-center gap-2">
-                      <span className="text-black/60 dark:text-white/60 uppercase">Body</span>
-                      <input
-                        type="range"
-                        min={12}
-                        max={24}
-                        value={aboutLayout.bodySize}
-                        onChange={(e) => updateAboutLayout({ bodySize: Number(e.target.value) })}
-                        className="w-16 accent-black dark:accent-white cursor-pointer"
-                      />
-                    </label>
-                    <label className="flex items-center gap-2">
-                      <span className="text-black/60 dark:text-white/60 uppercase">Corners</span>
-                      <input
-                        type="range"
-                        min={0}
-                        max={64}
-                        value={aboutLayout.imgRadius}
-                        onChange={(e) => updateAboutLayout({ imgRadius: Number(e.target.value) })}
-                        className="w-16 accent-black dark:accent-white cursor-pointer"
-                      />
-                    </label>
-                    <div className="flex items-center gap-1">
-                      <span className="text-black/60 dark:text-white/60 uppercase mr-1">Border</span>
-                      {(["none", "subtle", "bold", "frame"] as const).map((b) => (
-                        <button
-                          key={b}
-                          type="button"
-                          onClick={() => updateAboutLayout({ imgBorder: b })}
-                          className={`px-2 py-0.5 rounded uppercase text-[10px] cursor-pointer ${
-                            aboutLayout.imgBorder === b
-                              ? "bg-black text-white dark:bg-white dark:text-black font-bold"
-                              : "text-black/60 dark:text-white/60 hover:text-black dark:hover:text-white"
-                          }`}
-                        >
-                          {b}
-                        </button>
-                      ))}
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        updateAboutLayout({
-                          imgFit: aboutLayout.imgFit === "cover" ? "contain" : "cover",
-                        })
-                      }
-                      className="px-2 py-0.5 rounded border border-black/15 dark:border-white/20 text-black/75 dark:text-white/80 uppercase text-[10px] cursor-pointer"
-                    >
-                      Fit: {aboutLayout.imgFit}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setAboutLayout(DEFAULT_ABOUT_LAYOUT)
-                        try {
-                          localStorage.removeItem("ya-about-layout-v1")
-                        } catch {}
-                      }}
-                      className="text-red-500 hover:opacity-75 uppercase cursor-pointer font-bold"
-                    >
-                      Reset
-                    </button>
-                  </div>
-                )}
-
-                <button
-                  type="button"
-                  onClick={() => setIsEditingAbout((v) => !v)}
-                  className={`px-4 py-1.5 rounded-full text-[11px] font-mono uppercase tracking-wider border transition-colors cursor-pointer ${
-                    isEditingAbout
-                      ? "bg-black text-white dark:bg-white dark:text-black border-transparent font-bold"
-                      : "bg-black/5 dark:bg-white/10 text-black/70 dark:text-white/80 border-black/15 dark:border-white/20 hover:bg-black/10 dark:hover:bg-white/20"
-                  }`}
-                >
-                  {isEditingAbout ? "Done Editing" : "Customize Layout"}
-                </button>
-              </div>
-
               <div className="relative w-full flex flex-col md:flex-row items-center justify-start gap-12 lg:gap-20">
                 {/* Live Snapping Guidelines */}
                 {isEditingAbout && (
