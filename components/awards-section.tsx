@@ -338,7 +338,7 @@ export function AwardsSection({
 
       {/* ── MOBILE VIEW: AWARDS & OFFICIAL SELECTIONS ── */}
       <section className="lg:hidden px-6 lg:px-12 pt-16 pb-16 relative z-10">
-        <h3 className="text-3xl md:text-4xl lg:text-[60px] font-semibold tracking-wide uppercase leading-[1.1] text-black mb-8" style={{ fontFamily: 'var(--font-oswald), sans-serif' }}>
+        <h3 className="text-3xl md:text-4xl lg:text-[60px] font-semibold tracking-wide uppercase leading-[1.1] text-black dark:text-white transition-colors mb-8" style={{ fontFamily: 'var(--font-cinzel), serif' }}>
             Awards & Official Selections
         </h3>
 
@@ -356,7 +356,7 @@ export function AwardsSection({
                   height={400}
                   priority={true}
                   unoptimized={true}
-                  className="w-full h-auto object-contain"
+                  className="w-full h-auto object-contain dark:invert transition-all"
                 />
               </div>
             ))}
@@ -365,15 +365,15 @@ export function AwardsSection({
         
         <div className="flex flex-col gap-8">
           {siteConfig.awards.map((award, idx) => (
-            <div key={idx} className="flex flex-col border-b border-black/10 pb-6 last:border-0 last:pb-0">
-              <div className="text-[10px] font-bold tracking-[0.2em] uppercase text-black mb-2 flex items-center gap-2">
-                <div className="w-1.5 h-1.5 rounded-full bg-black/20"></div>
+            <div key={idx} className="flex flex-col border-b border-black/10 dark:border-white/15 pb-6 last:border-0 last:pb-0">
+              <div className="text-[10px] font-bold tracking-[0.2em] uppercase text-black/50 dark:text-white/50 mb-2 flex items-center gap-2">
+                <div className="w-1.5 h-1.5 rounded-full bg-black/20 dark:bg-white/30"></div>
                 {award.status}
               </div>
-              <h4 className="text-2xl md:text-3xl font-semibold tracking-wide uppercase leading-[1.1] mb-2 text-black" style={{ fontFamily: 'var(--font-oswald), sans-serif' }}>
+              <h4 className="text-2xl md:text-3xl font-semibold tracking-wide uppercase leading-[1.1] mb-2 text-black dark:text-white transition-colors" style={{ fontFamily: 'var(--font-cinzel), serif' }}>
                 {award.title}
               </h4>
-              <p className="text-[13px] leading-relaxed text-black/80 font-medium max-w-sm">
+              <p className="text-[13px] leading-relaxed text-black/70 dark:text-white/70 font-medium max-w-sm">
                 {award.description}
               </p>
             </div>
