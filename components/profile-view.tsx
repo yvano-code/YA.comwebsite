@@ -4,10 +4,11 @@ import Link from "next/link"
 import Image from "next/image"
 import { siteConfig } from "@/lib/site-config"
 import { AnimatedLogo } from "@/components/animated-logo"
-import { useState, useEffect, useRef } from "react"
+import { useState, useEffect } from "react"
 import { AwardsSection, DesktopAwardsSection } from "@/components/awards-section"
 import { motion, AnimatePresence } from "framer-motion"
 import { useTheme } from "@/components/theme-provider"
+import { AboutSection } from "@/components/about-section"
 
 const collaboratorLogos = [
   { src: "CBC_CBC_Gem_logo_resize_nobg.png", alreadyWhite: false },
@@ -123,159 +124,14 @@ const PressArticleItem = ({ article, idx }: { article: any, idx: number }) => {
   )
 }
 
-const DEFAULT_ABOUT_LAYOUT = {
-  textX: 0,
-  textY: 0,
-  textW: 780,
-  textH: 0,
-  imgX: 0,
-  imgY: 0,
-  imgW: 610,
-  imgH: 550,
-  imgSrc: "/projects/about-custom.jpg",
-  imgFit: "cover" as "cover" | "contain",
-  imgRadius: 28,
-  imgBorder: "subtle" as "none" | "subtle" | "bold" | "frame",
-  titleSize: 60,
-  bodySize: 16,
-  eyebrow: "Toronto, Canada · Filmmaker & Creative Director",
-  heading: "Yvano Antonio",
-  p1: "Yvano Antonio is a Toronto-based, Canadian Screen Award-winning director, writer, and photojournalist whose work bridges cinematic storytelling, commercial direction, and documentary realism.",
-  p2: "Drawing from lived cultural perspectives and sharp visual composition, he crafts narrative series, music television, and brand films that resonate across screen and print.",
-  meta1Label: "Focus",
-  meta1Value: "Film & Television Director",
-  meta2Label: "Based In",
-  meta2Value: "Toronto, ON",
-  meta3Label: "Recognition",
-  meta3Value: "Canadian Screen Awards (2021)",
-}
-
 export function ProfileView() {
+  const isDev = process.env.NODE_ENV === "development"
   const [showAllPress, setShowAllPress] = useState(false)
   const [activeSection, setActiveSection] = useState<'about' | 'press' | 'portraits'>('about')
-  const [activeBioSection, setActiveBioSection] = useState<'statement' | 'about'>('statement')
   const [currentMobileIndex, setCurrentMobileIndex] = useState(0)
   const [isEditingAbout, setIsEditingAbout] = useState(false)
-  const [isUploadingPhoto, setIsUploadingPhoto] = useState(false)
-  const [toolbarPos, setToolbarPos] = useState({ x: 0, y: 0 })
-  const [snapGuides, setSnapGuides] = useState<{
-    hCenter: boolean
-    hTop: boolean
-    hBottom: boolean
-    vLeft: boolean
-  }>({ hCenter: false, hTop: false, hBottom: false, vLeft: false })
-  const [aboutLayout, setAboutLayout] = useState(DEFAULT_ABOUT_LAYOUT)
-  const fileInputRef = useRef<HTMLInputElement>(null)
-  const textBlockRef = useRef<HTMLDivElement>(null)
-  const imgBlockRef = useRef<HTMLDivElement>(null)
-  const dragState = useRef<{
-    type: "text" | "textWidth" | "img" | "resize" | "toolbar"
-    startX: number
-    startY: number
-    origX: number
-    origY: number
-    origW: number
-    origH: number
-  } | null>(null)
-
-  const updateAboutLayout = (patch: Partial<typeof DEFAULT_ABOUT_LAYOUT>) => {
-    setAboutLayout((prev) => {
-      const next = { ...prev, ...patch }
-      try {
-        localStorage.setItem("ya-about-layout-v1", JSON.stringify(next))
-      } catch {}
-      return next
-    })
-  }
-
-  useEffect(() => {
-    if (!isEditingAbout) return
-    const onMove = (e: PointerEvent) => {
-      const d = dragState.current
-      if (!d) return
-      const dx = e.clientX - d.startX
-      const dy = e.clientY - d.startY
-      if (d.type === "text") {
-        let nextX = Math.round(d.origX + dx)
-        let nextY = Math.round(d.origY + dy)
-        const textH = textBlockRef.current?.offsetHeight || 420
-        const imgH = aboutLayout.imgH
-        const halfDiff = Math.round((imgH - textH) / 2)
-
-        let vLeft = false
-        let hCenter = false
-        let hTop = false
-        let hBottom = false
-
-        if (Math.abs(nextX) <= 12) {
-          nextX = 0
-          vLeft = true
-        }
-        if (Math.abs(nextY - aboutLayout.imgY) <= 12) {
-          nextY = aboutLayout.imgY
-          hCenter = true
-        } else if (Math.abs(nextY - (aboutLayout.imgY - halfDiff)) <= 12) {
-          nextY = aboutLayout.imgY - halfDiff
-          hTop = true
-        } else if (Math.abs(nextY - (aboutLayout.imgY + halfDiff)) <= 12) {
-          nextY = aboutLayout.imgY + halfDiff
-          hBottom = true
-        }
-
-        setSnapGuides({ hCenter, hTop, hBottom, vLeft })
-        updateAboutLayout({ textX: nextX, textY: nextY })
-      } else if (d.type === "textWidth") {
-        updateAboutLayout({
-          textW: Math.max(300, Math.min(1200, Math.round(d.origW + dx))),
-          textH: d.origH > 0 ? Math.max(240, Math.min(1000, Math.round(d.origH + dy))) : 0,
-        })
-      } else if (d.type === "img") {
-        const nextX = Math.round(d.origX + dx)
-        let nextY = Math.round(d.origY + dy)
-        const textH = textBlockRef.current?.offsetHeight || 420
-        const imgH = aboutLayout.imgH
-        const halfDiff = Math.round((imgH - textH) / 2)
-
-        let hCenter = false
-        let hTop = false
-        let hBottom = false
-
-        if (Math.abs(nextY - aboutLayout.textY) <= 12) {
-          nextY = aboutLayout.textY
-          hCenter = true
-        } else if (Math.abs(nextY - (aboutLayout.textY + halfDiff)) <= 12) {
-          nextY = aboutLayout.textY + halfDiff
-          hTop = true
-        } else if (Math.abs(nextY - (aboutLayout.textY - halfDiff)) <= 12) {
-          nextY = aboutLayout.textY - halfDiff
-          hBottom = true
-        }
-
-        setSnapGuides({ hCenter, hTop, hBottom, vLeft: false })
-        updateAboutLayout({ imgX: nextX, imgY: nextY })
-      } else if (d.type === "resize") {
-        updateAboutLayout({
-          imgW: Math.max(180, Math.min(1000, Math.round(d.origW + dx))),
-          imgH: Math.max(200, Math.min(1000, Math.round(d.origH + dy))),
-        })
-      } else if (d.type === "toolbar") {
-        setToolbarPos({
-          x: Math.round(d.origX + dx),
-          y: Math.round(d.origY + dy),
-        })
-      }
-    }
-    const onUp = () => {
-      dragState.current = null
-      setSnapGuides({ hCenter: false, hTop: false, hBottom: false, vLeft: false })
-    }
-    window.addEventListener("pointermove", onMove)
-    window.addEventListener("pointerup", onUp)
-    return () => {
-      window.removeEventListener("pointermove", onMove)
-      window.removeEventListener("pointerup", onUp)
-    }
-  }, [isEditingAbout])
+  const [isAboutDirty, setIsAboutDirty] = useState(false)
+  const [doneSignal, setDoneSignal] = useState(0)
 
   useEffect(() => {
     // Set default sections on mobile screens
@@ -388,326 +244,45 @@ export function ProfileView() {
               PORTRAITS
             </span>
           </h3>
+
+          {isDev && activeSection === 'about' && (
+            <div className="hidden md:flex items-center gap-3 ml-auto">
+              {isAboutDirty && !isEditingAbout && (
+                <span className="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-300 text-[10px] font-mono uppercase tracking-wider">
+                  Unsaved Local Changes
+                </span>
+              )}
+              <button
+                type="button"
+                aria-pressed={isEditingAbout}
+                onClick={() => {
+                  if (isEditingAbout) {
+                    setDoneSignal((n) => n + 1)
+                  } else {
+                    setIsEditingAbout(true)
+                  }
+                }}
+                className={`px-4 py-2 rounded-full text-[11px] font-mono uppercase tracking-wider border transition-colors cursor-pointer ${
+                  isEditingAbout
+                    ? "bg-black text-white dark:bg-white dark:text-black border-transparent font-bold shadow-lg"
+                    : "bg-black/5 dark:bg-white/10 text-black/80 dark:text-white/85 border-black/15 dark:border-white/20 hover:bg-black/10 dark:hover:bg-white/20"
+                }`}
+              >
+                {isEditingAbout ? "Done Editing" : "Customize Layout"}
+              </button>
+            </div>
+          )}
         </div>
 
         <AnimatePresence mode="wait">
           {activeSection === 'about' ? (
-            <motion.div
-              key="about-content"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.4 }}
-              className="relative w-full pb-8"
-            >
-              <div className="relative w-full flex flex-col md:flex-row items-center justify-between gap-12 lg:gap-20 lg:pr-24">
-                {/* Live Snapping Guidelines */}
-                {isEditingAbout && (
-                  <div className="pointer-events-none absolute inset-0 z-30">
-                    {/* Subtle center-of-page vertical reference */}
-                    <div className="absolute inset-y-0 left-1/2 w-px border-l border-dashed border-black/15 dark:border-white/15" />
-
-                    {snapGuides.vLeft && (
-                      <div className="absolute inset-y-0 left-0 w-[1.5px] bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)]" />
-                    )}
-                    {snapGuides.hCenter && (
-                      <div
-                        style={{ transform: `translateY(${aboutLayout.imgY}px)` }}
-                        className="absolute inset-x-0 top-1/2 h-[1.5px] bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)]"
-                      />
-                    )}
-                    {snapGuides.hTop && (
-                      <div
-                        style={{ transform: `translateY(${aboutLayout.imgY}px)` }}
-                        className="absolute inset-x-0 top-0 h-[1.5px] bg-fuchsia-400 shadow-[0_0_8px_rgba(232,121,249,0.8)]"
-                      />
-                    )}
-                    {snapGuides.hBottom && (
-                      <div
-                        style={{ transform: `translateY(${aboutLayout.imgY}px)` }}
-                        className="absolute inset-x-0 bottom-0 h-[1.5px] bg-fuchsia-400 shadow-[0_0_8px_rgba(232,121,249,0.8)]"
-                      />
-                    )}
-                  </div>
-                )}
-
-                {/* Left: Clean Bio (Draggable + Corner-Resizable + Full Text Editable) */}
-                <div
-                  ref={textBlockRef}
-                  style={{
-                    transform: `translate(${aboutLayout.textX}px, ${aboutLayout.textY}px)`,
-                    width: `min(100%, ${aboutLayout.textW}px)`,
-                    minHeight: aboutLayout.textH > 0 ? `${aboutLayout.textH}px` : undefined,
-                  }}
-                  className={`relative shrink-0 flex flex-col justify-center space-y-6 ${
-                    isEditingAbout
-                      ? "p-5 pr-8 pb-10 rounded-2xl border-2 border-dashed border-black/30 dark:border-white/35 bg-black/[0.02] dark:bg-white/[0.03]"
-                      : ""
-                  }`}
-                >
-                  {isEditingAbout && (
-                    <>
-                      <div
-                        onPointerDown={(e) => {
-                          dragState.current = {
-                            type: "text",
-                            startX: e.clientX,
-                            startY: e.clientY,
-                            origX: aboutLayout.textX,
-                            origY: aboutLayout.textY,
-                            origW: aboutLayout.textW,
-                            origH: aboutLayout.textH,
-                          }
-                        }}
-                        className="inline-flex items-center gap-1.5 self-start px-3 py-1 rounded-full bg-black text-white dark:bg-white dark:text-black text-[10px] font-mono uppercase tracking-wider cursor-grab active:cursor-grabbing select-none"
-                      >
-                        <span>⋮⋮ Drag Text Block</span>
-                      </div>
-                      {/* Bottom-Right Corner Resize Handle (matches image handle) */}
-                      <div
-                        onPointerDown={(e) => {
-                          e.stopPropagation()
-                          const parentEl = e.currentTarget.parentElement
-                          const currentH = aboutLayout.textH > 0 ? aboutLayout.textH : (parentEl?.offsetHeight || 420)
-                          dragState.current = {
-                            type: "textWidth",
-                            startX: e.clientX,
-                            startY: e.clientY,
-                            origX: aboutLayout.textX,
-                            origY: aboutLayout.textY,
-                            origW: aboutLayout.textW,
-                            origH: currentH,
-                          }
-                        }}
-                        title="Drag corner to resize text bubble"
-                        className="absolute bottom-3 right-3 z-20 w-8 h-8 rounded-full bg-white text-black shadow-lg border border-black/20 flex items-center justify-center cursor-nwse-resize text-xs font-bold select-none"
-                      >
-                        ⤡
-                      </div>
-                    </>
-                  )}
-
-                  {isEditingAbout ? (
-                    <input
-                      type="text"
-                      value={aboutLayout.eyebrow}
-                      onChange={(e) => updateAboutLayout({ eyebrow: e.target.value })}
-                      className="w-full bg-transparent border-b border-black/20 dark:border-white/20 pb-1 text-[11px] font-mono uppercase tracking-[0.28em] text-black/60 dark:text-white/65 outline-none"
-                    />
-                  ) : (
-                    <div className="text-[11px] font-mono uppercase tracking-[0.28em] text-black/50 dark:text-white/55">
-                      {aboutLayout.eyebrow}
-                    </div>
-                  )}
-
-                  {isEditingAbout ? (
-                    <input
-                      type="text"
-                      value={aboutLayout.heading}
-                      onChange={(e) => updateAboutLayout({ heading: e.target.value })}
-                      className="w-full bg-transparent border-b border-black/20 dark:border-white/20 pb-1 font-semibold uppercase tracking-wide leading-[1.08] text-black dark:text-white outline-none"
-                      style={{
-                        fontFamily: "var(--font-cinzel), serif",
-                        fontSize: `${aboutLayout.titleSize}px`,
-                      }}
-                    />
-                  ) : (
-                    <h4
-                      className="font-semibold uppercase tracking-wide leading-[1.08] text-black dark:text-white"
-                      style={{
-                        fontFamily: "var(--font-cinzel), serif",
-                        fontSize: `${aboutLayout.titleSize}px`,
-                      }}
-                    >
-                      {aboutLayout.heading}
-                    </h4>
-                  )}
-
-                  <div
-                    className="space-y-4 leading-relaxed text-black/75 dark:text-white/75 font-medium"
-                    style={{ fontSize: `${aboutLayout.bodySize}px` }}
-                  >
-                    {isEditingAbout ? (
-                      <>
-                        <textarea
-                          rows={3}
-                          value={aboutLayout.p1}
-                          onChange={(e) => updateAboutLayout({ p1: e.target.value })}
-                          className="w-full bg-transparent border border-black/15 dark:border-white/20 rounded-lg p-2 outline-none resize-y"
-                        />
-                        <textarea
-                          rows={3}
-                          value={aboutLayout.p2}
-                          onChange={(e) => updateAboutLayout({ p2: e.target.value })}
-                          className="w-full bg-transparent border border-black/15 dark:border-white/20 rounded-lg p-2 outline-none resize-y"
-                        />
-                      </>
-                    ) : (
-                      <>
-                        <p>{aboutLayout.p1}</p>
-                        <p>{aboutLayout.p2}</p>
-                      </>
-                    )}
-                  </div>
-
-                  <div className="pt-6 border-t border-black/10 dark:border-white/15 grid grid-cols-2 sm:grid-cols-3 gap-6">
-                    {[
-                      { lk: "meta1Label" as const, vk: "meta1Value" as const },
-                      { lk: "meta2Label" as const, vk: "meta2Value" as const },
-                      { lk: "meta3Label" as const, vk: "meta3Value" as const },
-                    ].map(({ lk, vk }) => (
-                      <div key={lk}>
-                        {isEditingAbout ? (
-                          <>
-                            <input
-                              type="text"
-                              value={aboutLayout[lk]}
-                              onChange={(e) => updateAboutLayout({ [lk]: e.target.value })}
-                              className="w-full bg-transparent border-b border-black/15 dark:border-white/20 text-[10px] font-mono uppercase tracking-[0.2em] text-black/55 dark:text-white/55 mb-1 outline-none"
-                            />
-                            <input
-                              type="text"
-                              value={aboutLayout[vk]}
-                              onChange={(e) => updateAboutLayout({ [vk]: e.target.value })}
-                              className="w-full bg-transparent border-b border-black/15 dark:border-white/20 text-xs font-semibold uppercase tracking-wider text-black dark:text-white outline-none"
-                            />
-                          </>
-                        ) : (
-                          <>
-                            <div className="text-[10px] font-mono uppercase tracking-[0.2em] text-black/45 dark:text-white/45 mb-1">
-                              {aboutLayout[lk]}
-                            </div>
-                            <div className="text-xs font-semibold uppercase tracking-wider text-black dark:text-white">
-                              {aboutLayout[vk]}
-                            </div>
-                          </>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Right: Editorial Portrait (Draggable + Resizable + Upload + Border/Radius) */}
-                <div
-                  className="shrink-0 relative"
-                  style={{
-                    transform: `translate(${aboutLayout.imgX}px, ${aboutLayout.imgY}px)`,
-                  }}
-                >
-                  <input
-                    ref={fileInputRef}
-                    type="file"
-                    accept="image/*"
-                    className="hidden"
-                    onChange={async (e) => {
-                      const file = e.target.files?.[0]
-                      if (!file) return
-                      setIsUploadingPhoto(true)
-                      try {
-                        const formData = new FormData()
-                        formData.append("file", file)
-                        const res = await fetch("/api/upload-about-image", {
-                          method: "POST",
-                          body: formData,
-                        })
-                        if (res.ok) {
-                          const data = await res.json()
-                          if (data.url) {
-                            updateAboutLayout({ imgSrc: data.url })
-                          }
-                        }
-                      } finally {
-                        setIsUploadingPhoto(false)
-                      }
-                    }}
-                  />
-
-                  <div
-                    onPointerDown={(e) => {
-                      if (!isEditingAbout) return
-                      dragState.current = {
-                        type: "img",
-                        startX: e.clientX,
-                        startY: e.clientY,
-                        origX: aboutLayout.imgX,
-                        origY: aboutLayout.imgY,
-                        origW: aboutLayout.imgW,
-                        origH: aboutLayout.imgH,
-                      }
-                    }}
-                    style={{
-                      width: `${aboutLayout.imgW}px`,
-                      height: `${aboutLayout.imgH}px`,
-                      borderRadius: `${aboutLayout.imgRadius}px`,
-                    }}
-                    className={`relative overflow-hidden select-none transition-shadow ${
-                      isEditingAbout
-                        ? "border-2 border-dashed border-black/50 dark:border-white/60 cursor-grab active:cursor-grabbing shadow-2xl"
-                        : aboutLayout.imgBorder === "none"
-                          ? "border-0"
-                          : aboutLayout.imgBorder === "bold"
-                            ? "border-4 border-black dark:border-white shadow-2xl"
-                            : aboutLayout.imgBorder === "frame"
-                              ? "p-3 bg-white/75 dark:bg-white/10 backdrop-blur-md border border-black/15 dark:border-white/20 shadow-2xl"
-                              : "border border-black/10 dark:border-white/15 shadow-2xl"
-                    }`}
-                  >
-                    <div
-                      className="relative w-full h-full overflow-hidden"
-                      style={{
-                        borderRadius:
-                          aboutLayout.imgBorder === "frame"
-                            ? `${Math.max(0, aboutLayout.imgRadius - 6)}px`
-                            : undefined,
-                      }}
-                    >
-                      <img
-                        src={aboutLayout.imgSrc}
-                        alt="Yvano Antonio"
-                        className={`w-full h-full pointer-events-none ${
-                          aboutLayout.imgFit === "contain" ? "object-contain" : "object-cover"
-                        }`}
-                      />
-                    </div>
-
-                    {isEditingAbout && (
-                      <>
-                        <button
-                          type="button"
-                          onPointerDown={(e) => e.stopPropagation()}
-                          onClick={(e) => {
-                            e.stopPropagation()
-                            fileInputRef.current?.click()
-                          }}
-                          className="absolute top-3 left-3 z-20 px-3 py-1.5 rounded-full bg-black/80 text-white dark:bg-white/90 dark:text-black text-[10px] font-mono uppercase tracking-wider shadow-lg hover:opacity-90 cursor-pointer"
-                        >
-                          {isUploadingPhoto ? "Saving..." : "Upload Photo"}
-                        </button>
-
-                        <div
-                          onPointerDown={(e) => {
-                            e.stopPropagation()
-                            dragState.current = {
-                              type: "resize",
-                              startX: e.clientX,
-                              startY: e.clientY,
-                              origX: aboutLayout.imgX,
-                              origY: aboutLayout.imgY,
-                              origW: aboutLayout.imgW,
-                              origH: aboutLayout.imgH,
-                            }
-                          }}
-                          title="Drag to resize"
-                          className="absolute bottom-3 right-3 z-20 w-8 h-8 rounded-full bg-white text-black shadow-lg border border-black/20 flex items-center justify-center cursor-nwse-resize text-xs font-bold"
-                        >
-                          ⤡
-                        </div>
-                      </>
-                    )}
-                  </div>
-                </div>
-              </div>
-            </motion.div>
+            <AboutSection
+              isDev={isDev}
+              isEditingAbout={isEditingAbout}
+              onSetEditingAbout={setIsEditingAbout}
+              onDirtyChange={setIsAboutDirty}
+              doneSignal={doneSignal}
+            />
           ) : activeSection === 'press' ? (
             <motion.div
               key="press-content"
